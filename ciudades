@@ -1,0 +1,23 @@
+conexion(ruta(vancouver, edmonton, 16)).
+conexion(ruta(vancouver, calgary, 13)).
+conexion(ruta(calgary, edmonton, 4)).
+conexion(ruta(edmonton, saskatoon, 12)).
+conexion(ruta(saskatoon, calgary, 9)).
+conexion(ruta(saskatoon, winnipeg, 20)).
+conexion(ruta(calgary, regina, 14)).
+conexion(ruta(regina, saskatoon, 7)).
+conexion(ruta(regina, winnipeg, 4)).
+
+tiene_aristas(Ciudad) :- 
+    conexion(ruta(Ciudad, _, _)).
+
+costo_viaje(X, Y, Z, CostoTotal) :- 
+    conexion(ruta(X, Y, C1)), 
+    conexion(ruta(Y, Z, C2)), 
+    CostoTotal is C1 + C2.
+
+conectado(X, Y) :- 
+    conexion(ruta(X, Y, _)).
+conectado(X, Y) :- 
+    conexion(ruta(X, Z, _)), 
+    conectado(Z, Y).
