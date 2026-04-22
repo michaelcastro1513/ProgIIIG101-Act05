@@ -1,0 +1,11 @@
+Michael Steven Castro Duque
+
+Se transformó la base de conocimientos original para utilizar:
+1 "Estructuras:" Agrupando progenitores e hijos en el término "familia/3" y rutas en "ruta/3"
+2 "Listas:" Los hijos se almacenan en listas, requiriendo el uso del predicado "member/2" para las consultas
+
+Consulta de Hermanos: "?- es_hermano_a_de(bart_simpson, lisa_simpson)." = "true"
+Consulta de Tíos: "?- es_tio_a_de(patty_bouvier, bart_simpson)." = "true"
+
+Costo con Intermediario: "?- costo_viaje(vancouver, calgary, regina, C)." = "C = 27"
+Existencia de Aristas: "?- tiene_aristas(regina)." = "true"
