@@ -1,0 +1,29 @@
+familia(abraham_simpson, mona_simpson, [homero_simpson, herbert_powell]).
+familia(clancy_bouvier, jacqueline_simpson, [marge_simpson, patty_bouvier, selma_bouvier]).
+familia(homero_simpson, marge_simpson, [bart_simpson, lisa_simpson, maggie_simpson]).
+familia(ninguno, selma_bouvier, [ling_bouvier]).
+
+progenitor(P, Hijo) :- 
+    familia(P, _, Hijos), member(Hijo, Hijos).
+progenitor(M, Hijo) :- 
+    familia(_, M, Hijos), member(Hijo, Hijos).
+
+es_un_abuelo_a_de(Abuelo, Nieto) :- 
+    progenitor(Abuelo, Padre), 
+    progenitor(Padre, Nieto).
+
+es_hermano_a_de(H1, H2) :- 
+    H1 \= H2,
+    familia(_, _, Hijos),
+    member(H1, Hijos),
+    member(H2, Hijos).
+
+es_tio_a_de(Tio, Sobrino) :- 
+    progenitor(K, Sobrino), 
+    es_hermano_a_de(Tio, K).
+
+es_primo_a_de(P1, P2) :- 
+    P1 \= P2,
+    progenitor(Padre1, P1),
+    progenitor(Padre2, P2),
+    es_hermano_a_de(Padre1, Padre2).
